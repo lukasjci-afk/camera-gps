@@ -1,3 +1,6 @@
+
+
+Camera gps · HTML
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -35,10 +38,10 @@
     text-transform:uppercase;letter-spacing:.14em;font-weight:600;
     font-size:12px;color:var(--slate);
   }
-
+ 
   /* ---------- estrutura ---------- */
   #app{display:flex;flex-direction:column;height:100dvh}
-
+ 
   /* ---------- barra superior ---------- */
   header{
     display:flex;align-items:center;gap:10px;
@@ -70,12 +73,12 @@
   }
   .iconbtn:active{background:var(--line)}
   .iconbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-
+ 
   /* ---------- visor ---------- */
   #stage{position:relative;flex:1;min-height:0;background:#000;overflow:hidden;margin-top:-58px}
   #video{width:100%;height:100%;object-fit:cover;display:block}
   #stage.mirror #video{transform:scaleX(-1)}
-
+ 
   /* moldura de canto = assinatura visual */
   .corners{position:absolute;inset:12px;pointer-events:none}
   .corners i{position:absolute;width:26px;height:26px;border:2px solid rgba(255,107,26,.85)}
@@ -83,7 +86,7 @@
   .corners i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
   .corners i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
   .corners i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
-
+ 
   /* prévia do carimbo, idêntica ao que é gravado */
   #stampPreview{
     position:absolute;bottom:20px;right:18px;text-align:right;pointer-events:none;
@@ -93,11 +96,11 @@
   }
   #stampPreview.left{right:auto;left:18px;text-align:left}
   #stampPreview .ref{color:var(--hiviz)}
-
+ 
   #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
   #flash.fire{animation:flash .32s ease-out}
   @keyframes flash{0%{opacity:.9}100%{opacity:0}}
-
+ 
   .banner{
     position:absolute;left:12px;right:12px;bottom:12px;
     background:rgba(23,28,36,.94);border:1px solid var(--line);border-left:3px solid var(--strap);
@@ -105,7 +108,7 @@
   }
   .banner b{display:block;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;
     letter-spacing:.1em;font-size:12px;color:var(--strap);margin-bottom:3px}
-
+ 
   /* ---------- controles ---------- */
   footer{
     padding:12px var(--pad) calc(env(safe-area-inset-bottom) + 12px);
@@ -133,7 +136,7 @@
     font-family:"Barlow Condensed",sans-serif;font-size:12px;letter-spacing:.1em;
     color:var(--slate);text-transform:uppercase;text-align:center;margin-top:9px;
   }
-
+ 
   /* ---------- painéis ---------- */
   .sheet{
     position:fixed;inset:0;z-index:20;background:rgba(8,10,13,.72);
@@ -182,7 +185,7 @@
   }
   .btn.primary{background:var(--strap);border-color:var(--strap);color:#1a0d04;font-weight:700}
   .btn:active{opacity:.8}
-
+ 
   .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-bottom:14px}
   .gallery figure{margin:0;position:relative}
   .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
@@ -192,6 +195,47 @@
   .meta b{color:var(--mist);font-weight:500}
   h2{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.1em;
      font-size:18px;margin:0 0 14px;font-weight:700}
+ 
+  /* ---------- tela de compartilhar (pós-foto) ---------- */
+  #sheetShare{
+    position:fixed;inset:0;z-index:30;background:rgba(8,10,13,.9);
+    display:none;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 16px);
+  }
+  #sheetShare.open{display:flex;animation:fade .18s ease-out}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .share-top{
+    display:flex;align-items:center;gap:10px;margin-bottom:14px;flex:none;
+  }
+  .share-top .tick{
+    width:30px;height:30px;border-radius:50%;background:var(--hiviz);flex:none;
+    display:grid;place-items:center;color:#0E1116;font-weight:800;font-size:16px;
+  }
+  .share-top h2{margin:0}
+  .share-top .x{
+    margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+    background:var(--steel);color:var(--mist);font-size:20px;line-height:1;cursor:pointer;
+  }
+  .share-preview{
+    flex:1;min-height:0;display:grid;place-items:center;margin-bottom:16px;
+  }
+  .share-preview img{
+    max-width:100%;max-height:100%;border-radius:12px;border:1px solid var(--line);
+    box-shadow:0 8px 30px rgba(0,0,0,.5);object-fit:contain;
+  }
+  .share-actions{flex:none;display:flex;flex-direction:column;gap:10px}
+  .share-grid{display:flex;gap:10px}
+  .sbtn{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    padding:15px;border-radius:13px;border:0;cursor:pointer;
+    font-family:inherit;font-size:15px;font-weight:700;width:100%;
+  }
+  .sbtn svg{width:20px;height:20px;flex:none}
+  .sbtn:active{transform:scale(.98)}
+  .sbtn.wa{background:#25D366;color:#053d1c}
+  .sbtn.share{background:var(--strap);color:#1a0d04}
+  .sbtn.ghost{background:var(--steel);border:1px solid var(--line);color:var(--mist);font-weight:500}
+  .sbtn.grow{flex:1}
 </style>
 </head>
 <body>
@@ -206,7 +250,7 @@
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.5 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 13.6H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 5 7.5l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.3z"/></svg>
     </button>
   </header>
-
+ 
   <div id="stage">
     <video id="video" playsinline autoplay muted></video>
     <div class="corners"><i></i><i></i><i></i><i></i></div>
@@ -214,7 +258,7 @@
     <div id="flash"></div>
     <div class="banner" id="banner" style="display:none"><b id="bannerTitle"></b><span id="bannerMsg"></span></div>
   </div>
-
+ 
   <footer>
     <div class="row">
       <div class="side"><img class="thumb" id="lastThumb" alt="Abrir registros" style="display:none"></div>
@@ -228,18 +272,39 @@
     <div class="counter" id="counter">nenhum registro nesta sessão</div>
   </footer>
 </div>
-
+ 
+<!-- tela de compartilhar (aparece logo após bater a foto) -->
+<div id="sheetShare">
+  <div class="share-top">
+    <div class="tick">✓</div>
+    <h2>Foto registrada</h2>
+    <button class="x" id="shareClose" aria-label="Fechar">×</button>
+  </div>
+  <div class="share-preview"><img id="sharePreviewImg" alt="Foto capturada"></div>
+  <div class="share-actions">
+    <button class="sbtn wa" id="btnWhats">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.25 8.24Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.24-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42-.14 0-.31-.02-.47-.02-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.13.16 1.74 2.66 4.22 3.73.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+      Enviar no WhatsApp
+    </button>
+    <div class="share-grid">
+      <button class="sbtn share grow" id="btnShareMore">Compartilhar</button>
+      <button class="sbtn ghost grow" id="btnShareSave">Baixar</button>
+    </div>
+    <button class="sbtn ghost" id="btnNewPhoto">Nova foto</button>
+  </div>
+</div>
+ 
 <!-- ajustes -->
 <div class="sheet" id="sheetSettings">
   <div class="sheet-body">
     <div class="grab"></div>
     <h2>Ajustes do carimbo</h2>
-
+ 
     <div class="field">
       <label class="eyebrow" for="refInput">Referência (CT-e, placa, cliente, ocorrência)</label>
       <input type="text" id="refInput" placeholder="ex.: CTe 45821 · ABC1D23 · avaria chapa">
     </div>
-
+ 
     <div class="field">
       <label class="eyebrow">Posição na foto</label>
       <div class="seg" id="posSeg">
@@ -247,15 +312,15 @@
         <button data-pos="bl">inferior esquerdo</button>
       </div>
     </div>
-
+ 
     <div class="toggle">Coordenadas (lat / long)<div class="switch on" data-opt="coords"></div></div>
-    <div class="toggle">Endereço e bairro<div class="switch" data-opt="street"></div></div>
+    <div class="toggle">Endereço (rua e bairro)<div class="switch on" data-opt="street"></div></div>
     <div class="toggle">CEP<div class="switch on" data-opt="cep"></div></div>
     <div class="toggle">Faixa escura atrás do texto<div class="switch" data-opt="plate"></div></div>
     <div class="toggle">Baixar a foto automaticamente<div class="switch on" data-opt="autosave"></div></div>
-
+ 
     <button class="btn primary" data-close>Fechar</button>
-
+ 
     <div class="meta">
       <b>Como funciona:</b> a foto é capturada na resolução máxima da câmera e o carimbo é
       desenhado sobre a imagem antes de salvar — o texto fica gravado no arquivo JPEG, não é
@@ -263,7 +328,7 @@
     </div>
   </div>
 </div>
-
+ 
 <!-- registros -->
 <div class="sheet" id="sheetGallery">
   <div class="sheet-body">
@@ -275,18 +340,18 @@
     <button class="btn" data-close>Fechar</button>
   </div>
 </div>
-
+ 
 <canvas id="canvas" hidden></canvas>
-
+ 
 <script>
 (function(){
 "use strict";
-
+ 
 const $ = s => document.querySelector(s);
 const video = $('#video'), canvas = $('#canvas'), stage = $('#stage');
 const stampPreview = $('#stampPreview'), shutter = $('#shutter');
-
-const opts = { coords:true, street:false, cep:true, plate:false, autosave:true };
+ 
+const opts = { coords:true, street:true, cep:true, plate:false, autosave:true };
 let pos = 'br';
 let facing = 'environment';
 let stream = null;
@@ -294,7 +359,7 @@ let fix = null;             // {lat,lon,acc}
 let place = null;           // {city, state, country, postcode, street, district}
 let lastGeoAt = 0, lastGeoLatLon = null;
 const shots = [];
-
+ 
 /* ---------------- avisos ---------------- */
 function banner(title,msg){
   $('#bannerTitle').textContent = title;
@@ -302,7 +367,7 @@ function banner(title,msg){
   $('#banner').style.display = 'block';
 }
 function hideBanner(){ $('#banner').style.display='none'; }
-
+ 
 /* ---------------- câmera ---------------- */
 async function startCamera(){
   if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
@@ -327,15 +392,15 @@ async function startCamera(){
       : 'Não foi possível iniciar a câmera ('+err.name+'). Verifique se o link está em https:// e se nenhum outro app está usando a câmera.');
   }
 }
-
+ 
 $('#btnFlip').onclick = ()=>{ facing = facing==='environment' ? 'user' : 'environment'; startCamera(); };
-
+ 
 /* ---------------- localização ---------------- */
 function gps(state, txt){
   $('#gpsDot').className = 'dot '+state;
   $('#gpsTxt').textContent = txt;
 }
-
+ 
 function startGeo(){
   if(!navigator.geolocation){ gps('bad','sem GPS'); return; }
   navigator.geolocation.watchPosition(p=>{
@@ -350,14 +415,14 @@ function startGeo(){
     renderPreview();
   }, { enableHighAccuracy:true, maximumAge:5000, timeout:20000 });
 }
-
+ 
 function dist(a,b){
   const R=6371000, t=Math.PI/180;
   const dLat=(b.lat-a.lat)*t, dLon=(b.lon-a.lon)*t;
   const s=Math.sin(dLat/2)**2+Math.cos(a.lat*t)*Math.cos(b.lat*t)*Math.sin(dLon/2)**2;
   return 2*R*Math.asin(Math.sqrt(s));
 }
-
+ 
 async function maybeGeocode(force){
   if(!fix) return;
   const moved = !lastGeoLatLon || dist(lastGeoLatLon, fix) > 120;
@@ -367,9 +432,31 @@ async function maybeGeocode(force){
   const got = await reverseGeocode(fix.lat, fix.lon);
   if(got){ place = got; renderPreview(); }
 }
-
+ 
 async function reverseGeocode(lat, lon){
-  // 1) BigDataCloud — sem chave, resposta rápida
+  // 1) Nominatim / OpenStreetMap — traz rua, número, bairro e CEP
+  try{
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=pt-BR&zoom=18`);
+    if(r.ok){
+      const d = await r.json(), a = d.address||{};
+      // rua normal (road + número) ou rodovia (ref + nome)
+      let via = [a.road, a.house_number].filter(Boolean).join(', ');
+      if(!via && a.ref) via = a.ref;                 // ex.: BR-101
+      const city = a.city||a.town||a.village||a.municipality||a.county||'';
+      // evita repetir a cidade como se fosse bairro
+      let bairro = a.suburb||a.neighbourhood||a.city_district||a.quarter||'';
+      if(bairro && bairro===city) bairro='';
+      return {
+        city, district:bairro,
+        state: a.state||'',
+        stateCode: a['ISO3166-2-lvl4'] ? a['ISO3166-2-lvl4'].split('-').pop() : '',
+        country: a.country||'',
+        postcode: a.postcode||'',
+        street: via
+      };
+    }
+  }catch(e){}
+  // 2) BigDataCloud — reserva (sem chave), quando o Nominatim falha
   try{
     const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`);
     if(r.ok){
@@ -378,7 +465,7 @@ async function reverseGeocode(lat, lon){
       const lvl = n => (adm.find(a=>a.adminLevel===n)||{}).name;
       return {
         city: d.city || d.locality || lvl(8) || '',
-        district: d.localityInfo && d.localityInfo.informative ? '' : '',
+        district: d.locality && d.city && d.locality!==d.city ? d.locality : '',
         state: d.principalSubdivision || '',
         stateCode: (d.principalSubdivisionCode||'').split('-').pop() || '',
         country: d.countryName || '',
@@ -387,25 +474,9 @@ async function reverseGeocode(lat, lon){
       };
     }
   }catch(e){}
-  // 2) Nominatim / OpenStreetMap — traz rua, bairro e CEP
-  try{
-    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&accept-language=pt-BR&zoom=18`);
-    if(r.ok){
-      const d = await r.json(), a = d.address||{};
-      return {
-        city: a.city||a.town||a.village||a.municipality||a.county||'',
-        district: a.suburb||a.neighbourhood||a.city_district||'',
-        state: a.state||'',
-        stateCode: a['ISO3166-2-lvl4'] ? a['ISO3166-2-lvl4'].split('-').pop() : '',
-        country: a.country||'',
-        postcode: a.postcode||'',
-        street: [a.road, a.house_number].filter(Boolean).join(', ')
-      };
-    }
-  }catch(e){}
   return null;
 }
-
+ 
 /* ---------------- texto do carimbo ---------------- */
 function pad(n){ return String(n).padStart(2,'0'); }
 function stampLines(d){
@@ -415,12 +486,16 @@ function stampLines(d){
   const ref = $('#refInput').value.trim();
   if(ref) L.push({text:ref, accent:true});
   if(place){
-    if(opts.street && (place.street || place.district))
-      L.push([place.street, place.district].filter(Boolean).join(' — '));
-    if(place.city) L.push(place.city);
+    // 1) endereço: rua/av/rodovia + número
+    if(opts.street && place.street) L.push(place.street);
+    // 2) bairro
+    if(opts.street && place.district) L.push(place.district);
+    // 3) cidade + UF
     const uf = place.stateCode || place.state;
     if(place.city && uf) L.push(`${place.city} ${uf}`);
+    else if(place.city) L.push(place.city);
     else if(uf) L.push(uf);
+    // 4) complementos
     if(opts.cep && place.postcode) L.push(place.postcode);
     if(place.country) L.push(place.country);
   }else if(fix){
@@ -432,7 +507,7 @@ function stampLines(d){
     L.push(`${fix.lat.toFixed(6)}, ${fix.lon.toFixed(6)} · ±${Math.round(fix.acc)}m`);
   return L;
 }
-
+ 
 function renderPreview(){
   const L = stampLines();
   stampPreview.className = pos==='bl' ? 'left' : '';
@@ -441,7 +516,7 @@ function renderPreview(){
   ).join('');
 }
 function esc(s){ return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-
+ 
 /* ---------------- captura ---------------- */
 function drawStamp(ctx, W, H, lines){
   const size = Math.max(15, Math.round(W*0.030));
@@ -453,7 +528,7 @@ function drawStamp(ctx, W, H, lines){
   ctx.textAlign = right ? 'right' : 'left';
   const x = right ? W-padX : padX;
   const first = H - padY - lh*(lines.length-1);
-
+ 
   if(opts.plate){
     let w = 0;
     lines.forEach(l=>{ w = Math.max(w, ctx.measureText(typeof l==='string'?l:l.text).width); });
@@ -461,7 +536,7 @@ function drawStamp(ctx, W, H, lines){
     ctx.fillStyle = 'rgba(0,0,0,.45)';
     ctx.fillRect(bx, first-lh, w+size, lh*lines.length + size*0.5);
   }
-
+ 
   ctx.shadowColor = 'rgba(0,0,0,.85)';
   ctx.shadowBlur = Math.round(size*0.35);
   ctx.shadowOffsetY = Math.round(size*0.09);
@@ -471,7 +546,7 @@ function drawStamp(ctx, W, H, lines){
   });
   ctx.shadowColor = 'transparent';
 }
-
+ 
 async function capture(){
   if(!stream) return;
   const track = stream.getVideoTracks()[0];
@@ -483,16 +558,16 @@ async function capture(){
   if(facing==='user'){ ctx.translate(W,0); ctx.scale(-1,1); }
   ctx.drawImage(video, 0, 0, W, H);
   ctx.setTransform(1,0,0,1,0,0);
-
+ 
   const when = new Date();
   maybeGeocode(true);                    // atualiza em segundo plano p/ próxima foto
   try{ await document.fonts.ready; }catch(e){}
   const lines = stampLines(when);
   drawStamp(ctx, W, H, lines);
-
+ 
   $('#flash').classList.remove('fire'); void $('#flash').offsetWidth; $('#flash').classList.add('fire');
   if(navigator.vibrate) navigator.vibrate(35);
-
+ 
   const blob = await new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.92));
   const url = URL.createObjectURL(blob);
   const name = fileName(when);
@@ -504,8 +579,21 @@ async function capture(){
   shots.unshift(rec);
   refreshShots();
   if(opts.autosave) download(rec);
+  openShare(rec);
 }
-
+ 
+/* tela de compartilhar logo após a foto */
+let pendingRec = null;
+function openShare(rec){
+  pendingRec = rec;
+  $('#sharePreviewImg').src = rec.url;
+  $('#sheetShare').classList.add('open');
+}
+function closeShare(){
+  $('#sheetShare').classList.remove('open');
+  pendingRec = null;
+}
+ 
 function fileName(d){
   const p = pad;
   const city = (place && place.city ? place.city : 'sem-local')
@@ -514,21 +602,50 @@ function fileName(d){
       .normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').toLowerCase();
   return `foto_${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}_${city}${ref?'_'+ref:''}.jpg`;
 }
-
+ 
 function download(rec){
   const a = document.createElement('a');
   a.href = rec.url; a.download = rec.name;
   document.body.appendChild(a); a.click(); a.remove();
 }
-
-async function share(rec){
+ 
+function shareCaption(rec){
+  const p = pad, d = rec.when;
+  const linhas = [`📍 Registro ${p(d.getDate())}/${p(d.getMonth()+1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`];
+  if(rec.ref) linhas.push(`Ref.: ${rec.ref}`);
+  const local = [rec.city, rec.state].filter(Boolean).join(' - ');
+  if(local) linhas.push(local);
+  if(rec.lat!=null) linhas.push(`https://maps.google.com/?q=${rec.lat.toFixed(6)},${rec.lon.toFixed(6)}`);
+  return linhas.join('\n');
+}
+ 
+async function share(rec, text){
   const file = new File([rec.blob], rec.name, {type:'image/jpeg'});
   if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file], title:rec.name}); return; }catch(e){}
+    try{
+      await navigator.share({ files:[file], text: text || shareCaption(rec) });
+      return true;
+    }catch(e){ if(e && e.name==='AbortError') return true; }
   }
   download(rec);
+  return false;
 }
-
+ 
+// WhatsApp: no celular o menu de compartilhar traz o WhatsApp direto com a foto.
+// Se o aparelho não suportar enviar arquivos, baixa a foto e abre a conversa do WhatsApp com a legenda.
+async function shareWhatsApp(rec){
+  const file = new File([rec.blob], rec.name, {type:'image/jpeg'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({ files:[file], text: shareCaption(rec) });
+      return;
+    }catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  // fallback (desktop / navegadores sem envio de arquivo)
+  download(rec);
+  window.open('https://wa.me/?text=' + encodeURIComponent(shareCaption(rec)), '_blank');
+}
+ 
 function refreshShots(){
   const t = $('#lastThumb');
   if(shots.length){ t.src = shots[0].url; t.style.display='block'; }
@@ -543,10 +660,10 @@ function refreshShots(){
     </figure>`).join('');
   $('#galleryEmpty').style.display = shots.length ? 'none' : 'block';
   g.querySelectorAll('img').forEach(img=>{
-    img.onclick = ()=> share(shots[+img.dataset.i]);
+    img.onclick = ()=>{ $('#sheetGallery').classList.remove('open'); openShare(shots[+img.dataset.i]); };
   });
 }
-
+ 
 function csv(){
   const head = ['arquivo','data','hora','latitude','longitude','precisao_m','cidade','uf','cep','pais','referencia'];
   const rows = shots.slice().reverse().map(r=>[
@@ -563,13 +680,21 @@ function csv(){
   a.download = 'registros_camera_gps.csv';
   a.click();
 }
-
+ 
 /* ---------------- interface ---------------- */
 shutter.onclick = capture;
 $('#btnSettings').onclick = ()=> $('#sheetSettings').classList.add('open');
 $('#btnGallery').onclick = ()=>{ refreshShots(); $('#sheetGallery').classList.add('open'); };
 $('#lastThumb').onclick = ()=>{ refreshShots(); $('#sheetGallery').classList.add('open'); };
 $('#btnCsv').onclick = csv;
+ 
+/* tela de compartilhar pós-foto */
+$('#btnWhats').onclick     = ()=>{ if(pendingRec) shareWhatsApp(pendingRec); };
+$('#btnShareMore').onclick = ()=>{ if(pendingRec) share(pendingRec); };
+$('#btnShareSave').onclick = ()=>{ if(pendingRec) download(pendingRec); };
+$('#btnNewPhoto').onclick  = closeShare;
+$('#shareClose').onclick   = closeShare;
+ 
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = ()=> b.closest('.sheet').classList.remove('open'));
 document.querySelectorAll('.sheet').forEach(s => s.onclick = e => { if(e.target===s) s.classList.remove('open'); });
 document.querySelectorAll('.switch').forEach(sw => sw.onclick = ()=>{
@@ -583,7 +708,7 @@ $('#posSeg').onclick = e => {
   b.classList.add('on'); pos = b.dataset.pos; renderPreview();
 };
 $('#refInput').oninput = renderPreview;
-
+ 
 setInterval(renderPreview, 1000);
 renderPreview();
 startCamera();
@@ -592,3 +717,4 @@ startGeo();
 </script>
 </body>
 </html>
+ 
